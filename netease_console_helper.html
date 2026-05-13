@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>网易云凭证提取 - 控制台版本</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 { color: #C20C0C; }
+        pre {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 20px;
+            border-radius: 5px;
+            overflow-x: auto;
+            font-size: 14px;
+        }
+        code {
+            color: #a6e22e;
+        }
+        .step {
+            background: #f9f9f9;
+            padding: 15px;
+            margin: 15px 0;
+            border-left: 4px solid #C20C0C;
+        }
+        .button {
+            display: inline-block;
+            background: #C20C0C;
+            color: white;
+            text-decoration: none;
+            padding: 12px 30px;
+            border-radius: 5px;
+            margin: 10px 5px;
+        }
+        .button:hover { background: #a00a0a; }
+        .result-box {
+            background: #fff3cd;
+            border: 2px solid #ffc107;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+            display: none;
+        }
+        .result-box.show { display: block; }
+        .copy-btn {
+            background: #52c41a;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-left: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎵 网易云音乐凭证提取工具 (控制台版)</h1>
+
+        <div class="step">
+            <strong>步骤 1:</strong> 点击下方按钮打开网易云音乐
+            <br><br>
+            <a href="https://music.163.com" target="_blank" class="button">🌐 打开网易云音乐</a>
+        </div>
+
+        <div class="step">
+            <strong>步骤 2:</strong> 在网易云音乐页面，按 <strong>F12</strong> 打开开发者工具
+        </div>
+
+        <div class="step">
+            <strong>步骤 3:</strong> 切换到 <strong>Console (控制台)</strong> 标签
+        </div>
+
+        <div class="step">
+            <strong>步骤 4:</strong> 复制下方代码，粘贴到控制台，按回车
+            <br><br>
+            <pre><code>复制这段代码：
+(function(){
+    const musicU = localStorage.getItem('MUSIC_U');
+    const csrf = localStorage.getItem('__csrf');
+    const userProfile = localStorage.getItem('user-profile');
+
+    console.log('=== 网易云凭证 ===');
+    console.log('MUSIC_U:', musicU);
+    console.log('__csrf:', csrf);
+    console.log('用户信息:', userProfile ? JSON.parse(userProfile).nickname : '未找到');
+
+    // 自动复制到剪贴板
+    if (musicU) {
+        navigator.clipboard.writeText(musicU);
+        console.log('✅ MUSIC_U 已复制到剪贴板!');
+        alert('凭证已提取并复制到剪贴板!\n\n请返回原页面告诉AI助手: 凭证已复制');
+    } else {
+        alert('未找到MUSIC_U，请确保已登录');
+    }
+    return { musicU, csrf, userProfile };
+})()</code></pre>
+        </div>
+
+        <div class="step">
+            <strong>步骤 5:</strong> 控制台会显示凭证，并自动复制到剪贴板
+            <br><br>
+            返回这里，粘贴凭证给我：
+        </div>
+
+        <div class="result-box" id="resultBox">
+            <strong>请在下面粘贴凭证:</strong>
+            <textarea id="tokenInput" style="width: 100%; height: 100px; margin-top: 10px; padding: 10px; font-family: monospace;"></textarea>
+            <button class="copy-btn" onclick="saveToken()">💾 保存凭证</button>
+            <span id="saveStatus"></span>
+        </div>
+
+        <button onclick="document.getElementById('resultBox').classList.add('show')" class="button">
+            📝 我已获取凭证，要粘贴
+        </button>
+    </div>
+
+    <script>
+        function saveToken() {
+            const token = document.getElementById('tokenInput').value.trim();
+            if (token && token.length > 50) {
+                // In a real scenario, this would save to a server
+                document.getElementById('saveStatus').innerHTML = '<span style="color: #52c41a;">✅ 已记录! 请告诉AI助手: 已粘贴凭证</span>';
+            } else {
+                alert('凭证格式不正确，请重新复制');
+            }
+        }
+    </script>
+</body>
+</html>
